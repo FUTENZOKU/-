@@ -502,7 +502,8 @@
       "ticketUrl": "https://diskunion.net/detail/1009354006",
       "flyerUrl": [
         "images/SUZO9.jpeg"
-      ]
+      ],
+      "detail": "お待たせいたしました。\n二枚目のアルバム「ヒペリカム」\n\nご予約いただけると嬉しいです。\n\nA1.インドネシアクラブ\nA2.毛皮\nA3.霊柩車\nA4.鳥肌\nA5.排水口\nB1.言ってやりましたよ\nB2.粉薬\nB3.セルロイドの蝶\nB4.がらんどう\nB5.テーマ\n\n¥5,000 (税込)"
     }
   ]
 };
@@ -584,6 +585,7 @@
                 });
                 if (isRelease) {
                     html += line("リリース", ev.performers || "");
+                    if (ev.detail) html += '<p style="white-space:pre-wrap">' + ev.detail.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</p>';                    
                 } else {
                     html += line("会場", (ev.venue || "未定") + " (" + (ev.location || "") + ")");
                     if (ev.performers) html += line("出演", ev.performers);
